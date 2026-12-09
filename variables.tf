@@ -7,6 +7,9 @@ Optional:
     - identity_source (block):
         - identity_center (optional, block):
             - instance_arn (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -17,6 +20,10 @@ EOT
         instance_arn = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
